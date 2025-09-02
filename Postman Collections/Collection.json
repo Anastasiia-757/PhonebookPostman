@@ -1,0 +1,792 @@
+{
+	"info": {
+		"_postman_id": "7a054d32-f011-4d4c-9540-fbd0a200a4af",
+		"name": "Phonebook",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "User",
+			"item": [
+				{
+					"name": "Positive",
+					"item": [
+						{
+							"name": "Login registered user",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "e51e0622-e170-4108-a9c7-f54a7c2f8fb3",
+										"exec": [
+											"var jsonData = pm.response.json();\r",
+											"pm.environment.set(\"token\", jsonData.token);"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"id": "4d02b7ef-b243-4fb0-9e5c-13b4192ebbf5",
+										"exec": [],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"id": "5d7ff95f-7bb4-40f2-b350-1144f5088083",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"username\": \"today30@gmail.com\",\r\n  \"password\": \"Qw1234567!\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": "{{BaseURI}}/v1/user/login/usernamepassword"
+							},
+							"response": []
+						}
+					],
+					"id": "7d5d98a5-02f0-4548-995b-18816176be1e",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "877f1875-de2b-48f3-8fdc-19f11cc05470",
+								"type": "text/javascript",
+								"packages": {},
+								"exec": [
+									""
+								]
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"id": "e3178f01-a95f-4686-a5c9-3ffefbde6489",
+								"type": "text/javascript",
+								"packages": {},
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Status code name has string: OK\", function () {\r",
+									"    pm.response.to.have.status(\"OK\");\r",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Negative",
+					"item": [
+						{
+							"name": "Login registered user with wrong username(401)",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "e51e0622-e170-4108-a9c7-f54a7c2f8fb3",
+										"exec": [
+											"pm.test(\"Status code is 401\", function () {\r",
+											"    pm.response.to.have.status(401);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Status code name has string\", function () {\r",
+											"    pm.response.to.have.status(\"Unauthorized\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"API message: Login or Password incorrect\", function () {\r",
+											"    var jsonData = pm.response.json();\r",
+											"    pm.expect(jsonData.message).to.eql(\"Login or Password incorrect\");\r",
+											"});\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"id": "4d02b7ef-b243-4fb0-9e5c-13b4192ebbf5",
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"id": "3bf6c22f-4d8e-406a-84d0-7456b7bc6885",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"username\": \"today30@gmailcom\",\r\n  \"password\": \"Qw1234567!\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": "{{BaseURI}}/v1/user/login/usernamepassword"
+							},
+							"response": []
+						}
+					],
+					"id": "4c347a46-020d-4d6d-acfc-a0e03e080bb6"
+				}
+			],
+			"id": "595b64a0-7f1d-46ae-9e24-6a5283eded52"
+		},
+		{
+			"name": "Contact",
+			"item": [
+				{
+					"name": "Positive",
+					"item": [
+						{
+							"name": "Get all contacts before add",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "2e0540e0-a00f-4a69-bcf3-caef044c06b6",
+										"exec": [
+											"let response = pm.response.json();\r",
+											"\r",
+											"if(response.contacts && response.contacts.length > 0 && response.contacts[0].id){\r",
+											"    let contactID = response.contacts[0].id;\r",
+											"    pm.environment.set(\"id\", contactID);\r",
+											"    console.log(\"Contact ID was saved: \", contactID);\r",
+											"}else{\r",
+											"    console.warn(\"Contacts missing or no ID\");\r",
+											"}"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"id": "ae79977d-b531-4229-a903-40cc81134ef7",
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"id": "adf27316-fd3a-4818-8ae8-a00e932f5870",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": "{{BaseURI}}/v1/contacts"
+							},
+							"response": []
+						},
+						{
+							"name": "Add contact",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "bd66f86f-005b-4e18-94aa-03979c187758",
+										"exec": [
+											"pm.test(\"Body matches string: Contact was added!\", function () {\r",
+											"    pm.expect(pm.response.text()).to.include(\"Contact was added!\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"id": "b72c6873-2b40-4f45-9431-17c509771f93",
+										"exec": [],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"id": "1a41c489-5342-480c-a26a-59cf2d8bc09e",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"name\": \"Ada\",\r\n  \"lastName\": \"Adams\",\r\n  \"email\": \"adams@gm.com\",\r\n  \"phone\": \"1234567890\",\r\n  \"address\": \"Berlin\",\r\n  \"description\": \"actress\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": "{{BaseURI}}/v1/contacts"
+							},
+							"response": []
+						},
+						{
+							"name": "Get all contacts after add",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "eba6e2f2-12ff-496a-9023-ea4caf70e3ad",
+										"exec": [
+											"let response = pm.response.json();\r",
+											"\r",
+											"//get first element of contacts array\r",
+											"let contactID = response.contacts[0].id;\r",
+											"\r",
+											"//save in enviroment\r",
+											"pm.environment.set(\"id\", contactID);"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"id": "4cd22546-678c-43cf-b1c6-3a259ed78ea1",
+										"exec": [],
+										"type": "text/javascript"
+									}
+								}
+							],
+							"id": "9b1170b1-b453-4aaa-8eb9-716c0621b2fb",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": "{{BaseURI}}/v1/contacts"
+							},
+							"response": []
+						},
+						{
+							"name": "Modify contact",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "03c57115-2a1c-4004-a78e-a4774f14067b",
+										"exec": [
+											"pm.test(\"Test message equals: Contact was updated\", function () {\r",
+											"    var jsonData = pm.response.json();\r",
+											"    pm.expect(jsonData.message).to.eql(\"Contact was updated\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"id": "2ed2c1a8-0d80-48ac-baa4-0aa61021d5ad",
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"id": "3ce43ac6-e0d1-44de-8855-5d9736120896",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n            \"id\": \"{{id}}\",\r\n             \"name\": \"Ariana\",\r\n            \"lastName\": \"Grande\",\r\n            \"email\": \"grande@gm.com\",\r\n            \"phone\": \"0987654321\",\r\n            \"address\": \"Berlin\",\r\n            \"description\": \"\"\r\n        }",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": "{{BaseURI}}/v1/contacts"
+							},
+							"response": []
+						},
+						{
+							"name": "Get all contacts after modify",
+							"id": "2b50584b-eee7-4b52-af7a-1e84397144df",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{token}}",
+										"type": "text"
+									}
+								],
+								"url": "{{BaseURI}}/v1/contacts"
+							},
+							"response": []
+						},
+						{
+							"name": "Delete contact by id",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "e2318866-c5de-4799-8e88-da7440659abd",
+										"exec": [
+											"pm.test(\"Test message equals: Contact was deleted!\", function () {\r",
+											"    var jsonData = pm.response.json();\r",
+											"    pm.expect(jsonData.message).to.eql(\"Contact was deleted!\");\r",
+											"});\r",
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"id": "08505618-9896-424e-8a88-5fb9beb20bec",
+										"exec": [
+											"pm.sendRequest({\r",
+											"    url:\"https://contactapp-telran-backend.herokuapp.com/v1/contacts\",\r",
+											"    method:\"GET\",\r",
+											"    header:{\"Authorization\": pm.environment.get(\"token\")}\r",
+											"}, function(err, res){\r",
+											"    if(err){\r",
+											"        console.error(\"Error while requesting contacts: \", err)\r",
+											"    }else{\r",
+											"        let data = res.json();\r",
+											"        if(data.contacts && data.contacts.length > 0){\r",
+											"            let = contactId = data.contacts[0].id;\r",
+											"            pm.environment.set(\"id\", contactId);\r",
+											"            console.log(\"Contact ID was saved: \", contactId);\r",
+											"        }else{\r",
+											"            console.warn(\"Contacts are missing in answer\")\r",
+											"        }\r",
+											"    }\r",
+											"})"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"id": "1365300c-c06c-4ed3-9cb7-dd722f9a50d4",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{token}}",
+										"type": "text"
+									}
+								],
+								"url": "{{BaseURI}}/v1/contacts/{{id}}"
+							},
+							"response": []
+						}
+					],
+					"id": "a48b510b-27f3-42af-8ae1-18cff44b864a",
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"id": "58898280-fc9c-4d1f-8bf6-61b4f276ad48",
+								"type": "text/javascript",
+								"packages": {},
+								"exec": [
+									""
+								]
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"id": "11f39cc6-36c7-4b4c-af3b-ea5435da49dc",
+								"type": "text/javascript",
+								"packages": {},
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Status code name has string: OK\", function () {\r",
+									"    pm.response.to.have.status(\"OK\");\r",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Negative",
+					"item": [
+						{
+							"name": "Get all contacts with wrong token(401)",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "2e0540e0-a00f-4a69-bcf3-caef044c06b6",
+										"exec": [
+											"pm.test(\"Status code is 401\", function () {\r",
+											"    pm.response.to.have.status(401);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Status code name has string: Unauthorized\", function () {\r",
+											"    pm.response.to.have.status(\"Unauthorized\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"API message equals: JWT strings must contain exactly 2 period characters. Found: 0\", function () {\r",
+											"    var jsonData = pm.response.json();\r",
+											"    pm.expect(jsonData.message).to.eql(\"JWT strings must contain exactly 2 period characters. Found: 0\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"id": "ae79977d-b531-4229-a903-40cc81134ef7",
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"id": "0ed69547-ae90-4f73-9795-83435762573d",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "4hg6jhv3hgjh",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": "{{BaseURI}}/v1/contacts"
+							},
+							"response": []
+						},
+						{
+							"name": "Add contact with invalid phone (400)",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "bd66f86f-005b-4e18-94aa-03979c187758",
+										"exec": [
+											"pm.test(\"Status code is 400\", function () {\r",
+											"    pm.response.to.have.status(400);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"API error equals: Bad Request\", function () {\r",
+											"    var jsonData = pm.response.json();\r",
+											"    pm.expect(jsonData.error).to.eql(\"Bad Request\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"id": "b72c6873-2b40-4f45-9431-17c509771f93",
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"id": "27c7b273-663d-4706-9a31-eed4f86bf21e",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"name\": \"Ada\",\r\n  \"lastName\": \"Adams\",\r\n  \"email\": \"adams@gm.com\",\r\n  \"phone\": \"hjvjxf\",\r\n  \"address\": \"Berlin\",\r\n  \"description\": \"actress\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": "{{BaseURI}}/v1/contacts"
+							},
+							"response": []
+						},
+						{
+							"name": "Modify contact with wrong ID(400)",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "03c57115-2a1c-4004-a78e-a4774f14067b",
+										"exec": [
+											"pm.test(\"Status code is 400\", function () {\r",
+											"    pm.response.to.have.status(400);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Status code name has string: Bad Request\", function () {\r",
+											"    pm.response.to.have.status(\"Bad Request\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Body message contains: not found in your contacts!\", function () {\r",
+											"    pm.expect(pm.response.text()).to.include(\"not found in your contacts!\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"id": "2ed2c1a8-0d80-48ac-baa4-0aa61021d5ad",
+										"exec": [
+											""
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"id": "893ee258-4030-4bdb-b674-17dd324fe8ab",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{token}}",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n            \"id\": \"3236424-5747\",\r\n             \"name\": \"Ariana\",\r\n            \"lastName\": \"Grande\",\r\n            \"email\": \"grande@gm.com\",\r\n            \"phone\": \"0987654321\",\r\n            \"address\": \"Berlin\",\r\n            \"description\": \"\"\r\n        }",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": "{{BaseURI}}/v1/contacts"
+							},
+							"response": []
+						},
+						{
+							"name": "Delete contact by wrong ID(400)",
+							"event": [
+								{
+									"listen": "test",
+									"script": {
+										"id": "e2318866-c5de-4799-8e88-da7440659abd",
+										"exec": [
+											"\r",
+											"pm.test(\"Status code is 400\", function () {\r",
+											"    pm.response.to.have.status(400);\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Status code name has string: Bad Request\", function () {\r",
+											"    pm.response.to.have.status(\"Bad Request\");\r",
+											"});\r",
+											"\r",
+											"pm.test(\"Body message contains: not found in your contacts!\", function () {\r",
+											"    pm.expect(pm.response.text()).to.include(\"not found in your contacts!\");\r",
+											"});"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								},
+								{
+									"listen": "prerequest",
+									"script": {
+										"id": "08505618-9896-424e-8a88-5fb9beb20bec",
+										"exec": [
+											"pm.sendRequest({\r",
+											"    url:\"https://contactapp-telran-backend.herokuapp.com/v1/contacts\",\r",
+											"    method:\"GET\",\r",
+											"    header:{\"Authorization\": pm.environment.get(\"token\")}\r",
+											"}, function(err, res){\r",
+											"    if(err){\r",
+											"        console.error(\"Error while requesting contacts: \", err)\r",
+											"    }else{\r",
+											"        let data = res.json();\r",
+											"        if(data.contacts && data.contacts.length > 0){\r",
+											"            let = contactId = data.contacts[0].id;\r",
+											"            pm.environment.set(\"id\", contactId);\r",
+											"            console.log(\"Contact ID was saved: \", contactId);\r",
+											"        }else{\r",
+											"            console.warn(\"Contacts are missing in answer\")\r",
+											"        }\r",
+											"    }\r",
+											"})"
+										],
+										"type": "text/javascript",
+										"packages": {}
+									}
+								}
+							],
+							"id": "63748cb3-c97c-4c95-afa4-653988004014",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "{{token}}",
+										"type": "text"
+									}
+								],
+								"url": "{{BaseURI}}/v1/contacts/324gfgb231"
+							},
+							"response": []
+						}
+					],
+					"id": "57f41b3a-c3bb-4bd1-9184-1432c2e036b3"
+				}
+			],
+			"id": "7f30beea-a4c1-48dc-adf1-a603e7ee85a0"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"id": "0bdde0b4-31e5-496f-8f68-bbce2ab5ecff",
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"id": "3683d225-db34-455e-b9b4-868241dab25b",
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					"pm.test(\"Response time is less than 700ms\", function () {\r",
+					"    pm.expect(pm.response.responseTime).to.be.below(700);\r",
+					"});"
+				]
+			}
+		}
+	]
+}
